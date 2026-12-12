@@ -1,0 +1,24 @@
+# Banco de dados local para desenvolvimento.
+# Uso: docker compose up -d   (sobe)   |   docker compose down   (para)
+# As credenciais abaixo existem só na sua máquina; produção usa o Neon.
+services:
+  db:
+    image: postgres:18
+    container_name: access-hub-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: hub
+      POSTGRES_PASSWORD: hub_dev
+      POSTGRES_DB: access_hub
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hub -d access_hub"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
