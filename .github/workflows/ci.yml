@@ -1,0 +1,38 @@
+# Integração contínua: roda a cada push na main e em todo Pull Request.
+# Se algum passo falhar, o check fica vermelho no PR.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Se um novo push chegar na mesma branch, cancela a execução antiga.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v5
+
+      - name: Instalar o Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Checar tipos
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
