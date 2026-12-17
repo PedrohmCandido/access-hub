@@ -40,4 +40,4 @@
 - Usuario 1:N Unico_acesso Por quê: um usuario pode ter mais de um único acesso em aplicativos
 
 ## Exceções
-- nivel_acesso fica no usuário, pois dois usuários de mesmo cargo as vezes podem ter acessos difentes devido a fatores externos
+- acesso_nivel fica no usuário, pois dois usuários de mesmo cargo as vezes podem ter acessos difentes devido a fatores externos
