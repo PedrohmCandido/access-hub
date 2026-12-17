@@ -38,3 +38,6 @@
 - Cargo 1:N Cargo_app_acesso Por quê: um cargo pode acessar mais de um aplicativo
 - Aplicativo 1:N Unico_acesso Por quê: um aplicativo pode ter mais de um único acesso
 - Usuario 1:N Unico_acesso Por quê: um usuario pode ter mais de um único acesso em aplicativos
+
+## Exceções
+- acesso_nivel fica no usuário, pois dois usuários de mesmo cargo as vezes podem ter acessos difentes devido a fatores externos
