@@ -10,16 +10,19 @@
     "typecheck": "next typegen && tsc --noEmit",
     "db:new": "dbmate --env-file .env.local new",
     "db:migrate": "dbmate --env-file .env.local --no-dump-schema up",
-    "db:rollback": "dbmate --env-file .env.local --no-dump-schema rollback"
+    "db:rollback": "dbmate --env-file .env.local --no-dump-schema rollback",
+    "db:seed": "node --env-file=.env.local scripts/seed.mts"
   },
   "dependencies": {
     "next": "16.5.1",
+    "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "dbmate": "^2.39.0",
