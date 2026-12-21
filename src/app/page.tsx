@@ -1,3 +1,6 @@
+import { Suspense } from "react";
+import { AreaDoUsuario } from "./area-do-usuario";
+
 const recursos = [
   "Login com conta Google",
   "Cargos e níveis de acesso (1 a 4)",
@@ -8,9 +11,19 @@ const recursos = [
 export default function Home() {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-8 px-6 py-24">
-      <span className="w-fit rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-900 dark:bg-amber-900/30 dark:text-amber-200">
-        Em construção
-      </span>
+      <div className="flex items-center justify-between gap-4">
+        <span className="w-fit rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-900 dark:bg-amber-900/30 dark:text-amber-200">
+          Em construção
+        </span>
+
+        <Suspense
+          fallback={
+            <div className="h-8 w-24 animate-pulse rounded-lg bg-zinc-200 dark:bg-zinc-800" />
+          }
+        >
+          <AreaDoUsuario />
+        </Suspense>
+      </div>
 
       <div className="flex flex-col gap-3">
         <h1 className="text-4xl font-semibold tracking-tight">Access Hub</h1>
