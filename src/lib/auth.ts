@@ -12,6 +12,16 @@ async function emailCadastrado(email: string): Promise<boolean> {
   return rowCount === 1;
 }
 
+// Recusa o login. O "code" é obrigatório: é ele que faz a Better Auth
+// redirecionar para a página de login (/login?error=email_nao_cadastrado)
+// em vez de devolver um JSON cru para o navegador.
+function recusarLogin(): never {
+  throw new APIError("FORBIDDEN", {
+    code: "email_nao_cadastrado",
+    message: "E-mail não cadastrado no Access Hub",
+  });
+}
+
 export const auth = betterAuth({
   database: pool,
 
@@ -39,7 +49,7 @@ export const auth = betterAuth({
       create: {
         before: async (user) => {
           if (!(await emailCadastrado(user.email))) {
-            throw new APIError("FORBIDDEN", { message: "email_nao_cadastrado" });
+            recusarLogin();
           }
         },
       },
@@ -54,7 +64,7 @@ export const auth = betterAuth({
             [session.userId],
           );
           if (!rows[0] || !(await emailCadastrado(rows[0].email))) {
-            throw new APIError("FORBIDDEN", { message: "email_nao_cadastrado" });
+            recusarLogin();
           }
         },
       },

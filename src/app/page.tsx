@@ -1,3 +1,9 @@
+import Link from "next/link";
+import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
+import { BotaoSair } from "./botao-sair";
+
+
 const recursos = [
   "Login com conta Google",
   "Cargos e níveis de acesso (1 a 4)",
@@ -5,12 +11,30 @@ const recursos = [
   "Segurança no banco com Row Level Security (RLS)",
 ];
 
-export default function Home() {
+export default async function Home() {
+  const session = await auth.api.getSession({ headers: await headers() });
+
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-8 px-6 py-24">
-      <span className="w-fit rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-900 dark:bg-amber-900/30 dark:text-amber-200">
-        Em construção
-      </span>
+      <div className="flex items-center justify-between gap-4">
+        <span className="w-fit rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-900 dark:bg-amber-900/30 dark:text-amber-200">
+          Em construção
+        </span>
+
+        {session ? (
+          <div className="flex items-center gap-3 text-sm">
+            <span>Olá, {session.user.name.split(" ")[0]}</span>
+            <BotaoSair />
+          </div>
+        ) : (
+          <Link
+            href="/login"
+            className="rounded-lg bg-zinc-900 px-3 py-1.5 text-sm font-medium text-white transition hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
+          >
+            Entrar
+          </Link>
+        )}
+      </div>
 
       <div className="flex flex-col gap-3">
         <h1 className="text-4xl font-semibold tracking-tight">Access Hub</h1>
