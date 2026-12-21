@@ -1,8 +1,5 @@
-import Link from "next/link";
-import { headers } from "next/headers";
-import { auth } from "@/lib/auth";
-import { BotaoSair } from "./botao-sair";
-
+import { Suspense } from "react";
+import { AreaDoUsuario } from "./area-do-usuario";
 
 const recursos = [
   "Login com conta Google",
@@ -11,9 +8,7 @@ const recursos = [
   "Segurança no banco com Row Level Security (RLS)",
 ];
 
-export default async function Home() {
-  const session = await auth.api.getSession({ headers: await headers() });
-
+export default function Home() {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-8 px-6 py-24">
       <div className="flex items-center justify-between gap-4">
@@ -21,19 +16,13 @@ export default async function Home() {
           Em construção
         </span>
 
-        {session ? (
-          <div className="flex items-center gap-3 text-sm">
-            <span>Olá, {session.user.name.split(" ")[0]}</span>
-            <BotaoSair />
-          </div>
-        ) : (
-          <Link
-            href="/login"
-            className="rounded-lg bg-zinc-900 px-3 py-1.5 text-sm font-medium text-white transition hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
-          >
-            Entrar
-          </Link>
-        )}
+        <Suspense
+          fallback={
+            <div className="h-8 w-24 animate-pulse rounded-lg bg-zinc-200 dark:bg-zinc-800" />
+          }
+        >
+          <AreaDoUsuario />
+        </Suspense>
       </div>
 
       <div className="flex flex-col gap-3">

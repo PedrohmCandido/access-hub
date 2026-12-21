@@ -3,6 +3,10 @@ import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { BotaoGoogle } from "./botao-google";
 
+// A página inteira depende da pessoa (redireciona quem está logado e lê o
+// ?error=), então não há nada para pré-montar: ela espera o servidor.
+export const instant = false;
+
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
     const session = await auth.api.getSession({ headers: await headers() });
 

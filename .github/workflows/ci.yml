@@ -36,3 +36,8 @@ jobs:
 
       - name: Build
         run: npm run build
+        # Valores falsos, só para o build compilar. Não são segredos: o CI não
+        # faz login nem acessa banco de verdade.
+        env:
+          BETTER_AUTH_SECRET: valor-falso-apenas-para-o-build-do-ci-0000000
+          BETTER_AUTH_URL: http://localhost:3000
