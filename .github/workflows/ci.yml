@@ -15,6 +15,27 @@ concurrency:
 jobs:
   verificar:
     runs-on: ubuntu-latest
+
+    # Postgres descartável: nasce vazio a cada execução e some no final.
+    # A senha não é segredo, porque o banco só existe dentro do CI.
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: hub
+          POSTGRES_PASSWORD: hub_ci
+          POSTGRES_DB: access_hub
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U hub -d access_hub"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://hub:hub_ci@localhost:5432/access_hub?sslmode=disable
+
     steps:
       - name: Baixar o código
         uses: actions/checkout@v5
@@ -33,6 +54,12 @@ jobs:
 
       - name: Checar tipos
         run: npm run typecheck
+
+      - name: Aplicar as migrações
+        run: npx dbmate --no-dump-schema up
+
+      - name: Testes
+        run: npm test
 
       - name: Build
         run: npm run build
