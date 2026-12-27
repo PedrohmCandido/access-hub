@@ -36,3 +36,18 @@ export async function appsDoUsuario(
 
     return rows;
 };
+
+const NIVEL_ADMIN = 4;
+
+export async function ehAdmin(
+    email: string,
+    db: Pool | PoolClient = pool,
+): Promise<boolean> {
+    const { rowCount } = await db.query(
+        `SELECT 1 FROM usuario
+        WHERE lower(email) = lower($1) AND acesso_nivel = $2`,
+        [email, NIVEL_ADMIN],
+    );
+
+    return rowCount === 1;
+};

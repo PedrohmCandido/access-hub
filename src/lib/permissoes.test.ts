@@ -1,7 +1,7 @@
 import { afterAll, afterEach, beforeEach, expect, test } from "vitest";
 import type { PoolClient } from "pg";
 import { pool } from "@/lib/db";
-import { appsDoUsuario } from "./permissoes";
+import { appsDoUsuario, ehAdmin } from "./permissoes";
 
 let db: PoolClient;
 
@@ -76,4 +76,30 @@ test("exceção revogada não libera, mesmo dentro do prazo", async () => {
 
 test("e-mail não cadastrado não vê nenhum app", async () => {
     expect(await nomesDosApps("emailfalso@email.com")).toEqual([]);
+});
+
+async function definirNivel(nivel: number) {
+    await db.query(
+        "UPDATE usuario SET acesso_nivel = $1 WHERE email = 'pessoa@teste.example'",
+        [nivel],
+    );
+}
+
+test("nível 4 é admin", async () => {
+    await definirNivel(4);
+    expect(await ehAdmin("pessoa@teste.example", db)).toBe(true);
+});
+
+test("nível 3 não é admin", async () => {
+    await definirNivel(3);
+    expect(await ehAdmin("pessoa@teste.example", db)).toBe(false);
+});
+
+test("e-mail não cadastrado não é admin", async () => {
+    expect(await ehAdmin("naocadastrado@teste.example", db)).toBe(false);
+});
+
+test("maiúsculas no e-mail não mudam o resultado", async () => {
+    await definirNivel(4);
+    expect(await ehAdmin("Pessoa@teste.example", db)).toBe(true);
 });
