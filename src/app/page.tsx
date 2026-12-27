@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { AreaDoUsuario } from "./area-do-usuario";
+import { ListaDeApps } from "./lista-de-apps";
 
 const recursos = [
   "Login com conta Google",
@@ -32,6 +33,11 @@ export default function Home() {
           quem pode acessar cada um, de acordo com o cargo.
         </p>
       </div>
+
+      <Suspense fallback={null}>
+        <ListaDeApps />
+      </Suspense>
+
 
       <section className="flex flex-col gap-3">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">
