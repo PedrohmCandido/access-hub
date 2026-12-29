@@ -6,7 +6,7 @@ export async function ListaDeApps() {
     const session = await auth.api.getSession({ headers: await headers() });
 
     if (!session) {
-        return null
+        return null;
     }
 
     const apps = await appsDoUsuario(session.user.email);

@@ -1,22 +1,11 @@
 import Link from "next/link";
-import { headers } from "next/headers";
-import { notFound, redirect } from "next/navigation";
-import { auth } from "@/lib/auth";
-import { ehAdmin } from "@/lib/permissoes";
+import { exigirAdmin } from "@/lib/sessao";
 import { listarUsuarios } from "@/lib/usuarios";
 
 export const instant = false;
 
 export default async function UsuariosPage() {
-    const session = await auth.api.getSession({ headers: await headers() });
-
-    if (!session) {
-        redirect("/login");
-    };
-
-    if (!(await ehAdmin(session.user.email))) {
-        notFound();
-    };
+    await exigirAdmin();
 
     const usuarios = await listarUsuarios();
 
@@ -47,7 +36,14 @@ export default async function UsuariosPage() {
                                 key={usuario.id}
                                 className="border-t border-zinc-200 dark:border-zinc-800"
                             >
-                                <td className="px-4 py-3 font-medium">{usuario.nome}</td>
+                                <td className="px-4 py-3 font-medium">
+                                    <Link
+                                        href={`/admin/usuarios/${usuario.id}`}
+                                        className="underline underline-offset-4 hover:text-zinc-600 dark:hover:text-zinc-300"
+                                    >
+                                        {usuario.nome}
+                                    </Link>
+                                </td>
                                 <td className="px-4 py-3">{usuario.email}</td>
                                 <td className="px-4 py-3">{usuario.cargo}</td>
                                 <td className="px-4 py-3">{usuario.acesso_nivel}</td>
