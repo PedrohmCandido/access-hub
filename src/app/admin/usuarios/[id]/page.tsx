@@ -4,21 +4,22 @@ import { listarAcessos } from "@/lib/acessos";
 import { exigirAdmin } from "@/lib/sessao";
 import { buscarUsuario } from "@/lib/usuarios";
 import { liberar, revogar } from "./acoes";
+import { comoUsuario } from "@/lib/db";
 
 export const instant = false;
 
 export default async function AcessosPage({ params }:
     PageProps<"/admin/usuarios/[id]">) {
-    await exigirAdmin();
+    const email = await exigirAdmin();
 
     const { id } = await params;
-    const usuario = await buscarUsuario(id);
+    const usuario = await comoUsuario(email, (db) => buscarUsuario(id, db));
 
     if (!usuario) {
         notFound();
     }
 
-    const acessos = await listarAcessos(usuario.id);
+    const acessos = await comoUsuario(email, (db) => listarAcessos(usuario.id, db));
     const hoje = new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
 
     return (

@@ -1,5 +1,4 @@
-import type { Pool, PoolClient } from "pg";
-import { pool } from "@/lib/db";
+import type { PoolClient } from "pg";
 
 export type UsuarioComCargo = {
     id: string;
@@ -10,7 +9,7 @@ export type UsuarioComCargo = {
 };
 
 export async function listarUsuarios(
-    db: Pool | PoolClient = pool,
+    db: PoolClient,
 ): Promise<UsuarioComCargo[]> {
     const { rows } = await db.query<UsuarioComCargo>(
         `SELECT u.id, u.nome, u.email, c.nome AS cargo, u.acesso_nivel
@@ -24,7 +23,7 @@ export async function listarUsuarios(
 
 export async function buscarUsuario(
     id: string,
-    db: Pool | PoolClient = pool,
+    db: PoolClient,
 ): Promise<UsuarioComCargo | undefined> {
     const { rows } = await db.query<UsuarioComCargo>(
         `SELECT u.id, u.nome, u.email, c.nome AS cargo, u.acesso_nivel

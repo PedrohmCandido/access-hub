@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { appsDoUsuario } from "@/lib/permissoes";
+import { comoUsuario } from "@/lib/db";
 
 export async function ListaDeApps() {
     const session = await auth.api.getSession({ headers: await headers() });
@@ -9,7 +10,8 @@ export async function ListaDeApps() {
         return null;
     }
 
-    const apps = await appsDoUsuario(session.user.email);
+    const { email } = session.user;
+    const apps = await comoUsuario(email, (db) => appsDoUsuario(email, db));
 
 
     return (
