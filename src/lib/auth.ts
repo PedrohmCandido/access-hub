@@ -1,13 +1,12 @@
 import { betterAuth } from "better-auth";
 import { APIError } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
-import { pool } from "./db";
+import { comoUsuario, pool } from "./db";
 
 // Só entra quem já está cadastrado (e com o mesmo e-mail) na tabela usuario.
 async function emailCadastrado(email: string): Promise<boolean> {
-  const { rowCount } = await pool.query(
-    "SELECT 1 FROM usuario WHERE lower(email) = lower($1)",
-    [email],
+  const { rowCount } = await comoUsuario(email, (db) =>
+    db.query("SELECT 1 FROM usuario WHERE lower(email) = lower($1)", [email]),
   );
   return rowCount === 1;
 }

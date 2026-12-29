@@ -1,5 +1,4 @@
-import type { Pool, PoolClient } from "pg";
-import { pool } from "@/lib/db";
+import type { PoolClient } from "pg";
 
 export type Aplicativo = {
     id: string;
@@ -11,7 +10,7 @@ export type Aplicativo = {
 
 export async function appsDoUsuario(
     email: string,
-    db: Pool | PoolClient = pool,
+    db: PoolClient,
 ): Promise<Aplicativo[]> {
     const { rows } = await db.query<Aplicativo>(
         `SELECT a.id, a.nome, a.descricao, a.icone_url, a.link
@@ -41,7 +40,7 @@ const NIVEL_ADMIN = 4;
 
 export async function ehAdmin(
     email: string,
-    db: Pool | PoolClient = pool,
+    db: PoolClient,
 ): Promise<boolean> {
     const { rowCount } = await db.query(
         `SELECT 1 FROM usuario

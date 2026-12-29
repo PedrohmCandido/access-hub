@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { ehAdmin } from "@/lib/permissoes";
 import { BotaoSair } from "./botao-sair";
+import { comoUsuario } from "@/lib/db";
 
 // Lê o cookie de sessão, então só existe na hora do pedido. Por isso fica
 // dentro de um <Suspense> na página: o resto dela é montado no build.
@@ -20,7 +21,9 @@ export async function AreaDoUsuario() {
     );
   }
 
-  const admin = await ehAdmin(session.user.email);
+  const { email } = session.user;
+  const admin = await comoUsuario(email, (db) => ehAdmin(email, db));
+
 
   return (
     <div className="flex items-center gap-3 text-sm">

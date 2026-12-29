@@ -1,5 +1,4 @@
-import type { Pool, PoolClient } from "pg";
-import { pool } from "@/lib/db";
+import type { PoolClient } from "pg";
 
 export type Acesso = {
     id: string;
@@ -11,7 +10,7 @@ export type Acesso = {
 
 export async function listarAcessos(
     usuarioId: string,
-    db: Pool | PoolClient = pool,
+    db: PoolClient,
 ): Promise<Acesso[]> {
     const { rows } = await db.query<Acesso>(
         `SELECT a.id, a.nome,
@@ -40,7 +39,7 @@ export async function liberarAcesso(
     usuarioId: string,
     aplicativoId: string,
     dataFim: string | null,
-    db: Pool | PoolClient = pool,
+    db: PoolClient,
 ): Promise<void> {
     await db.query(
         `INSERT INTO usuario_app_acesso (usuario_id, aplicativo_id, ativo, data_fim)
@@ -54,7 +53,7 @@ export async function liberarAcesso(
 export async function revogarAcesso(
     usuarioId: string,
     aplicativoId: string,
-    db: Pool | PoolClient = pool,
+    db: PoolClient,
 ): Promise<void> {
     await db.query(
         `UPDATE usuario_app_acesso SET ativo = false

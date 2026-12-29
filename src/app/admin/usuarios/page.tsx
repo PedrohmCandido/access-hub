@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { exigirAdmin } from "@/lib/sessao";
 import { listarUsuarios } from "@/lib/usuarios";
+import { comoUsuario } from "@/lib/db";
 
 export const instant = false;
 
 export default async function UsuariosPage() {
-    await exigirAdmin();
+    const email = await exigirAdmin();
 
-    const usuarios = await listarUsuarios();
+    const usuarios = await comoUsuario(email, listarUsuarios);
 
     return (
         <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-6 py-16">

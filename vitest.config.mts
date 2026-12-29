@@ -13,6 +13,10 @@ if (!host || !["localhost", "127.0.0.1", "[::1]"].includes(host)) {
   throw new Error("Testes recusados: o DATABASE_URL precisa apontar para o banco local.");
 }
 
+// Os testes preparam dados, então entram com o dono do banco. O rls.test.ts troca
+// para o usuário restrito (app_hub) dentro da própria transação.
+process.env.APP_DATABASE_URL = process.env.DATABASE_URL;
+
 export default defineConfig({
   resolve: {
     alias: { "@": path.join(import.meta.dirname, "src") },
